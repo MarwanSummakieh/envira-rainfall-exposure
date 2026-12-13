@@ -2,6 +2,10 @@
 
 Look up an asset's nearest weather station, wet-day count and highest three-day rainfall through a web page, API or CLI.
 
+**Context:** a timed practical test for an engineering interview at Envira (September 2026). Timing, scope and next steps are in [DECISIONS.md](DECISIONS.md). The companion task from the same interview is [envira-loss-experience](https://github.com/MarwanSummakieh/envira-loss-experience). The candidate data is supplied separately and is not part of this repository.
+
+**Stack:** Python 3.12, FastAPI, Uvicorn, pandas, pyproj (EPSG:4326 → EPSG:25832), pytest, a single static HTML page.
+
 ## Quick start
 
 Use **Python 3.12** and PowerShell from the repository root. If `.venv` already exists, skip the first command. If `py` is unavailable, install Python 3.12 first.
@@ -127,6 +131,7 @@ These metrics describe observed rainfall, not flood probability or estimates for
 | [app/exposure.py](app/exposure.py) | Daily totals and rainfall metrics |
 | [app/cli.py](app/cli.py) | Command-line interface |
 | [app/static/index.html](app/static/index.html) | Browser form; no frontend build step |
+| [scripts/](scripts/) | Data profiling and independent check of the worked example |
 | [tests/](tests/) | Small fixtures and API checks |
 
 Data is prepared once per server process and stays fixed until restart. Requests do not reread CSVs; each CLI invocation prepares data again. `create_app(data_dir=...)` overrides the environment setting.
@@ -139,4 +144,4 @@ The original implementation passed **102 tests**, fresh Windows Python 3.12 inst
 
 The independent example check matched **1.2 + 2.9 + 68.4 = 72.5 mm** for 13–15 January 2026. All checks were agent-run. See [DECISIONS.md](DECISIONS.md) for scope and next steps.
 
-Keep candidate data, briefs, environments and IDE settings out of publication. They are ignored locally. The local `stage1-local-original` branch contains the original brief; do not publish it or use `git push --all`.
+Candidate data, the task brief, virtual environments and IDE settings are git-ignored and not published.
